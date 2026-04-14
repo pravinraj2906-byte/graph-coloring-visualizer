@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Coloring Visualizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Panel -->
+        <aside class="control-panel">
+            <header>
+                <h1>Graph Coloring</h1>
+                <p>Greedy Algorithm Visualizer</p>
+            </header>
+
+            <section class="control-section">
+                <h3>Build Graph</h3>
+                <div class="button-grid" id="mode-buttons">
+                    <button class="mode-btn active" data-mode="drag">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M19 9l3 3-3 3M9 19l3 3 3-3M2 12h20M12 2v20"/></svg>
+                        Drag Node
+                    </button>
+                    <button class="mode-btn" data-mode="add_node">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                        Add Node
+                    </button>
+                    <button class="mode-btn" data-mode="remove_node">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+                        Remove Node
+                    </button>
+                    <button class="mode-btn" data-mode="add_edge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                        Add Edge
+                    </button>
+                    <button class="mode-btn" data-mode="remove_edge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" stroke-dasharray="2 2"/></svg>
+                        Remove Edge
+                    </button>
+                </div>
+            </section>
+
+            <section class="control-section">
+                <h3>Execution</h3>
+                <div class="slider-container">
+                    <label for="speed-slider">Animation Delay (<span id="speed-value">500</span>ms)</label>
+                    <input type="range" id="speed-slider" min="50" max="2000" value="500" step="50">
+                </div>
+                <div class="action-buttons">
+                    <button id="start-btn" class="primary-btn">Start Coloring</button>
+                    <button id="reset-btn" class="secondary-btn">Reset</button>
+                    <button id="clear-btn" class="secondary-btn">Clear Graph</button>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <h3>Statistics</h3>
+                <div class="stat-card">
+                    <span class="stat-label">Status</span>
+                    <span class="stat-value" id="status-display">Idle</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Colors Used</span>
+                    <span class="stat-value" id="chromatic-display">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Nodes</span>
+                    <span class="stat-value" id="node-count">0</span>
+                </div>
+                <div class="legend" id="color-legend">
+                    <!-- Color legend populated dynamically -->
+                </div>
+            </section>
+        </aside>
+
+        <!-- Main Display Canvas -->
+        <main class="canvas-container">
+            <canvas id="graphCanvas"></canvas>
+            
+            <div id="toast" class="toast hidden">Warning: Invalid action</div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
